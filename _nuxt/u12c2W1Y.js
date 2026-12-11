@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";import{it as t,rt as n}from"./DYEMl8IE.js";var r,i;function a(){return(a=e((()=>{t(),r={name:`pause`,size:24,node:[[`rect`,{x:`14`,y:`3`,width:`5`,height:`18`,rx:`1`,key:`kaeet6`}],[`rect`,{x:`5`,y:`3`,width:`5`,height:`18`,rx:`1`,key:`1wsw3u`}]]},i=n(r)})))()}export{a as n,i as t};

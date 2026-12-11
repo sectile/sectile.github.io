@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";import{_a as t,va as n}from"./CqYOEeAb.js";function r({schema:e,submit:n,events:r}){return{schema:e,bindings:{...t(`Form`,r??{}),submit:n}}}function i(){return(i=e((()=>{n()})))()}export{i as n,r as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";import{J as t,O as n,Ot as r,Vt as i,j as a,lt as o,wt as s}from"./5mFTWON5.js";import{Jc as c,qc as l}from"./CqYOEeAb.js";function u(e,a){return s(),t(n,{name:`opus-tabular-rows`},{default:i(()=>[r(e.$slots,`default`)]),_:3})}var d,f;function p(){return(p=e((()=>{a(),o(),c(),d={},f=l(d,[[`render`,u]])})))()}export{p as n,f as t};

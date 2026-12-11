@@ -1,0 +1,3 @@
+import{t as e}from"./DlJc-OQ_.js";import{J as t,lt as n,qt as r,rn as i,rt as a,wt as o}from"./5mFTWON5.js";import{n as s,t as c}from"./CDwrEwvr.js";var l;function u(){return(u=e((()=>{n(),r(),s(),l=a({__name:`file-input-multiple`,setup(e){let n=i([new File([`시안의 문구를 확인해 주세요.`],`검토 메모.txt`,{type:`text/plain`}),new File([`항목,수량
+시안,2
+`],`시안 목록.csv`,{type:`text/csv`})]);return(e,r)=>(o(),t(c,{modelValue:n.value,"onUpdate:modelValue":r[0]||=e=>n.value=e,label:`프로젝트 첨부 파일`,multiple:``,variant:`card`},null,8,[`modelValue`]))}})})))()}var d;function f(){return(f=e((()=>{u(),d=Object.assign(l,{__name:`CatalogExamplesFileInputMultiple`})})))()}f();export{d as default};

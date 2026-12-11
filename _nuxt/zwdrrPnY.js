@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";import{it as t,rt as n}from"./DYEMl8IE.js";var r,i;function a(){return(a=e((()=>{t(),r={name:`chevron-left`,size:24,node:[[`path`,{d:`m15 18-6-6 6-6`,key:`1wnfg3`}]]},i=n(r)})))()}export{a as n,i as t};

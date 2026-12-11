@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";import{Ot as t,cn as n,lt as r,qt as i,rt as a}from"./5mFTWON5.js";import{n as o,t as s}from"./DZj7zXwO.js";var c;function l(){return(l=e((()=>{r(),i(),s(),c=a({__name:`UIAsyncAction`,props:{work:{type:Function}},emits:[`statusChange`],setup(e,{emit:r}){let i=e,a=r,{state:s,run:c,cancel:l}=o((e,t)=>i.work(e,t),e=>a(`statusChange`,e));return(e,r)=>t(e.$slots,`default`,{state:n(s),run:n(c),cancel:n(l)})}})})))()}var u;function d(){return(d=e((()=>{l(),u=c})))()}export{d as n,u as t};

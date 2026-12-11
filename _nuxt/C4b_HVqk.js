@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";function t(e,t){delete e[t],delete e[`${t}Once`]}function n(e,...n){let r={...e};for(let e of n)t(r,e);return r}function r(){return(r=e((()=>{})))()}export{n,r as t};

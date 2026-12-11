@@ -1,0 +1,165 @@
+<!DOCTYPE html><html  lang="ko" data-docs-theme="light" style=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>목록 옆에 상세 패널 배치하기 | Sectile Opus</title><script type="importmap">{"imports":{"#entry":"/_nuxt/DdMhMSy9.js"}}</script><style id="docs-document-layout">/* The document grid and outline visibility are needed in the first HTML response. */
+.playground-document-region {
+  container: playground-document / inline-size;
+}
+
+.playground-document {
+  display: grid;
+  grid-template:
+    "header outline" auto
+    "content outline" 1fr
+    / minmax(0, 1fr) 11rem;
+  align-items: start;
+  gap: var(--opus-space-3xl) clamp(var(--opus-space-2xl), 4vw, 3rem);
+  max-inline-size: 76rem;
+  margin-inline: auto;
+}
+
+.playground-document__header {
+  grid-area: header;
+}
+
+.playground-document__content {
+  grid-area: content;
+  min-inline-size: 0;
+}
+
+.playground-document__outline {
+  --playground-outline-top: calc(var(--playground-sticky-height) + var(--opus-space-xl));
+  --playground-outline-height: calc(100dvh - var(--playground-outline-top) - var(--opus-space-xl));
+  position: sticky;
+  grid-area: outline;
+  inset-block-start: var(--playground-outline-top);
+  box-sizing: border-box;
+  max-block-size: var(--playground-outline-height);
+  padding-block: 0.375rem;
+}
+
+.playground-outline nav[data-playground-outline-empty],
+.playground-outline__toggle {
+  display: none;
+}
+
+/* Leave room for split previews, the outline, and their gutters. */
+@container playground-document (inline-size < 65rem) {
+  .playground-document {
+    grid-template:
+      "header"
+      "outline"
+      "content"
+      / minmax(0, 1fr);
+    gap: var(--opus-space-xl);
+  }
+
+  .playground-document__outline {
+    position: static;
+    max-block-size: none;
+  }
+
+  .playground-outline__title {
+    display: none;
+  }
+
+  .playground-outline__toggle {
+    display: block;
+  }
+
+  .playground-outline__content {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--opus-motion-standard) var(--opus-ease-out);
+  }
+
+  .playground-outline__content:not([data-expanded]) {
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+
+  .playground-outline__clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+}
+</style><link rel="stylesheet" href="/_nuxt/app.DqrSXk7P.css" crossorigin><link rel="stylesheet" href="/_nuxt/entry.CQLFr77j.css" crossorigin><link rel="stylesheet" href="/_nuxt/app._uDfc4Y4.css" crossorigin><link rel="stylesheet" href="/_nuxt/_example_.BCMukLNh.css" disabled><link rel="stylesheet" href="/_nuxt/LayoutExamplePreview.C9-SQQgP.css" disabled><link rel="stylesheet" href="/_nuxt/DocsAppWindow.CVowlmoT.css" disabled><link rel="stylesheet" href="/_nuxt/DashboardAsideExample.ueYy2ZgL.css" disabled><style>.playground-dashboard,html{--playground-navbar-size:max(3.5rem, var(--opus-control-height-small) + 2 * var(--opus-space-sm));--playground-header-size:calc(var(--playground-navbar-size) + var(--opus-frame-border-width));--playground-section-bar-size:calc(var(--opus-control-height) + 2 * var(--opus-space-md) + var(--opus-frame-border-width))}html{--playground-section-title-size:clamp(1.375rem, 1.15rem + .8vw, 1.625rem);--playground-section-title-weight:750;--playground-section-title-tracking:-.025em;--playground-example-title-size:var(--opus-font-size-lg);--playground-scroll-padding:var(--playground-header-size);scroll-padding-block-start:var(--playground-scroll-padding);scroll-padding-block-end:var(--opus-space-sm)}body{margin:0}.playground-theme{background:var(--playground-shell-surface);min-block-size:100dvh;color:var(--opus-color-text);font-family:var(--opus-font-sans);line-height:var(--opus-line-height-body)}.playground-skip{z-index:4;padding:.625rem var(--opus-space-md);background:var(--opus-color-surface);color:var(--opus-color-text);position:fixed;inset-block-start:var(--opus-space-sm);inset-inline-start:var(--opus-space-sm)}.playground-skip:not(:focus){clip-path:inset(50%);white-space:nowrap;overflow:hidden}.playground-brand{align-items:center;gap:var(--opus-space-sm);max-inline-size:100%;min-block-size:var(--opus-control-height);color:var(--opus-color-text);text-decoration:none;display:inline-flex}.playground-brand__wordmark{letter-spacing:-.01em;text-overflow:ellipsis;white-space:nowrap;font-size:1.125rem;font-weight:700;overflow:hidden}.playground-brand--compact{inline-size:var(--opus-control-height);justify-content:center}.playground-skip:focus-visible{outline:var(--opus-focus-ring-width) solid var(--opus-color-focus);outline-offset:var(--opus-focus-ring-offset)}.playground-sidebar-link{min-inline-size:0}.playground-main{--playground-sticky-height:calc(var(--opus-dashboard-panel-sticky-offset,var(--opus-dashboard-frame-offset,0px)) + var(--playground-header-size));min-block-size:100%}.opus-dashboard__sidebar>.docs-section-sidebar .opus-dashboard-sidebar__collapse{display:none}.playground-sidebar-toggle{min-inline-size:var(--opus-control-height-small);place-items:center;display:inline-grid}@container opus-dashboard-panel (inline-size>42rem){.playground-main.opus-dashboard-panel:has(>.opus-dashboard-panel__sidebar)>.opus-dashboard-panel__header[data-sticky]{grid-column:2}.playground-main.opus-dashboard-panel:has(>.opus-dashboard-panel__sidebar)>.opus-dashboard-panel__sidebar{grid-row:1/4}.playground-main>.opus-dashboard-panel__sidebar>.docs-panel-navigation{block-size:var(--opus-dashboard-available-height);position:sticky;inset-block-start:var(--opus-dashboard-frame-offset,0)}}.playground-document:focus{outline:none}.playground-location{gap:var(--opus-space-sm);color:var(--opus-color-text-muted);flex-wrap:wrap;margin:0;font-weight:650}.playground-location span[aria-hidden]{color:var(--opus-color-border-strong)}.playground-document__header{border-block-end:1px solid var(--opus-color-divider);padding-block-end:1.75rem}.playground-document__content :where(p>code,p>a>code,li>code){border-radius:var(--opus-radius-xs);background:var(--opus-color-surface-muted);font-family:var(--opus-font-mono);overflow-wrap:anywhere;padding:.08em .3em;font-size:.875em}.docs-index__items{gap:var(--opus-space-xs) var(--opus-space-lg);grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));margin:0;padding:0;list-style:none;display:grid}.docs-index__items li{min-inline-size:0;padding-block:var(--opus-space-xs);border-block-start:1px solid var(--opus-color-divider);overflow-wrap:anywhere}.docs-index__items code{font-size:var(--opus-font-size-metadata)}.docs-index__items p{margin:var(--opus-space-2xs) 0 0;color:var(--opus-color-text-muted);font-size:var(--opus-font-size-body-sm)}.playground-document h1{letter-spacing:-.045em;overflow-wrap:anywhere;margin:0;font-size:clamp(2rem,5vw,3.25rem);line-height:1.1}.playground-intro{max-inline-size:52ch;margin:var(--opus-space-md) 0 0;word-break:keep-all}.playground-intro,.playground-related{color:var(--opus-color-text-muted);overflow-wrap:anywhere}.playground-related{align-items:baseline;gap:.375rem var(--opus-space-md);font-size:var(--opus-font-size-body-sm);flex-wrap:wrap;margin-block-start:var(--opus-space-lg);display:flex}[data-playground-heading]{scroll-margin-block-start:2rem}.playground-document [data-playground-heading]:focus-visible{outline:var(--opus-focus-ring-width) solid var(--opus-color-focus);outline-offset:var(--opus-space-2xs)}@container opus-dashboard (inline-size<=42rem){.playground-dashboard[data-variant=flush] .playground-main{--opus-dashboard-panel-sticky-offset:var(--playground-sidebar-height,var(--playground-section-bar-size))}.playground-navbar>.opus-dashboard-navbar__leading{display:none}}@media (width<=42rem){html{--playground-scroll-padding:calc(var(--playground-section-bar-size) + var(--playground-header-size))}}</style><style>:where(code,pre,kbd,samp){font-family:var(--opus-font-mono);font-variant-ligatures:none}html[data-docs-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}html[data-docs-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}.playground-theme{--playground-shell-surface:var(--lightningcss-light,color-mix(in srgb, var(--opus-color-surface-muted) 94%, var(--opus-color-text)))var(--lightningcss-dark,color-mix(in srgb, var(--opus-color-surface) 74%, #000));--playground-navigation-surface:var(--lightningcss-light,var(--opus-color-surface-muted))var(--lightningcss-dark,color-mix(in srgb, var(--opus-color-surface) 86%, #000));--playground-document-surface:var(--lightningcss-light,#fff)var(--lightningcss-dark,var(--opus-color-surface));--playground-code-surface:var(--lightningcss-light,color-mix(in srgb, var(--playground-document-surface) 70%, var(--opus-color-surface-muted)))var(--lightningcss-dark,color-mix(in srgb, var(--playground-document-surface) 95%, var(--opus-color-text)));--playground-code-header-surface:var(--playground-navigation-surface);--playground-code-gutter-surface:color-mix(in srgb, var(--playground-code-header-surface) 94%, var(--opus-color-text));--playground-demo-surface:var(--lightningcss-light,color-mix(in srgb, var(--opus-color-surface-muted) 97%, var(--opus-color-text)))var(--lightningcss-dark,var(--opus-color-surface-muted))}.docs-reference-frame{border:var(--opus-frame-border-width) solid var(--opus-color-divider);border-radius:var(--opus-radius-md);overflow:clip}.docs-reference-types{gap:var(--opus-space-sm);grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none;display:grid}:where(.playground-document__content,[data-scope=tooltip][data-part=content]) kbd:not(:where([data-part=item]>kbd)){border:var(--opus-frame-border-width) solid var(--opus-color-border);border-radius:var(--opus-radius-xs);background:var(--opus-color-surface-muted);font-family:var(--opus-font-mono);white-space:nowrap;padding-inline:.35em;font-size:.875em;line-height:1.4;display:inline-block}.shiki span{color:var(--shiki-light,inherit)}html[data-docs-theme=dark] .shiki span{color:var(--shiki-dark,inherit)}</style><style>.docs-guide{grid-template-columns:minmax(0,1fr);gap:clamp(3rem,5vw,4.5rem);padding-block-end:var(--opus-space-3xl);display:grid}.docs-guide h2[data-playground-heading]{font-size:var(--playground-section-title-size);font-weight:var(--playground-section-title-weight);letter-spacing:var(--playground-section-title-tracking);margin:0;line-height:1.3}.docs-guide h3{margin:var(--opus-space-xl) 0 0;font-size:1.0625rem}.docs-guide p{margin:var(--opus-space-sm) 0;word-break:keep-all;overflow-wrap:anywhere}.docs-guide>section>.playground-example{margin-block:var(--opus-space-2xl) 0}.docs-guide>section>h2+.playground-example{margin-block-start:var(--opus-space-md)}.docs-guide__code{border:1px solid var(--opus-color-border);border-radius:var(--opus-radius-md);min-inline-size:0}.docs-guide__code+.docs-guide__code{margin-block-start:var(--opus-space-sm)}.docs-guide-facts{margin:var(--opus-space-md) 0 0}.docs-guide-facts>div{gap:var(--opus-space-2xs) var(--opus-space-lg);padding-block:var(--opus-space-md);grid-template-columns:minmax(10rem,23%) minmax(0,1fr);display:grid}.docs-guide-facts dt{font-weight:700}.docs-guide-facts code{font-size:var(--opus-font-size-metadata)}.docs-guide-facts dd{color:var(--opus-color-text-muted);overflow-wrap:anywhere;word-break:keep-all;margin:0}@media (width<=40rem){.docs-guide-facts>div{grid-template-columns:minmax(0,1fr)}}.docs-guide-list{gap:var(--opus-space-xs);margin:var(--opus-space-md) 0;word-break:keep-all;overflow-wrap:anywhere;padding-inline-start:var(--opus-space-xl);display:grid}</style><style>/* The document grid and outline visibility are needed in the first HTML response. */
+.playground-document-region {
+  container: playground-document / inline-size;
+}
+
+.playground-document {
+  display: grid;
+  grid-template:
+    "header outline" auto
+    "content outline" 1fr
+    / minmax(0, 1fr) 11rem;
+  align-items: start;
+  gap: var(--opus-space-3xl) clamp(var(--opus-space-2xl), 4vw, 3rem);
+  max-inline-size: 76rem;
+  margin-inline: auto;
+}
+
+.playground-document__header {
+  grid-area: header;
+}
+
+.playground-document__content {
+  grid-area: content;
+  min-inline-size: 0;
+}
+
+.playground-document__outline {
+  --playground-outline-top: calc(var(--playground-sticky-height) + var(--opus-space-xl));
+  --playground-outline-height: calc(100dvh - var(--playground-outline-top) - var(--opus-space-xl));
+  position: sticky;
+  grid-area: outline;
+  inset-block-start: var(--playground-outline-top);
+  box-sizing: border-box;
+  max-block-size: var(--playground-outline-height);
+  padding-block: 0.375rem;
+}
+
+.playground-outline nav[data-playground-outline-empty],
+.playground-outline__toggle {
+  display: none;
+}
+
+/* Leave room for split previews, the outline, and their gutters. */
+@container playground-document (inline-size < 65rem) {
+  .playground-document {
+    grid-template:
+      "header"
+      "outline"
+      "content"
+      / minmax(0, 1fr);
+    gap: var(--opus-space-xl);
+  }
+
+  .playground-document__outline {
+    position: static;
+    max-block-size: none;
+  }
+
+  .playground-outline__title {
+    display: none;
+  }
+
+  .playground-outline__toggle {
+    display: block;
+  }
+
+  .playground-outline__content {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--opus-motion-standard) var(--opus-ease-out);
+  }
+
+  .playground-outline__content:not([data-expanded]) {
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+
+  .playground-outline__clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+}
+</style><style>.layout-preview-page[data-v-460a9bb1]{background:var(--playground-document-surface);grid-template-rows:auto minmax(0,1fr);block-size:100dvh;display:grid}.layout-preview-page__header[data-v-460a9bb1]{align-items:center;gap:var(--opus-space-sm) var(--opus-space-md);padding:var(--opus-space-sm) var(--opus-space-lg);border-block-end:1px solid var(--opus-color-divider);grid-template-columns:1fr minmax(0,auto) 1fr;display:grid}.layout-preview-page__header a[data-v-460a9bb1]{justify-self:start}.layout-preview-page__header a[data-v-460a9bb1]:last-child{justify-self:end}.layout-preview-page__header h1[data-v-460a9bb1]{font-size:var(--opus-font-size-body);margin:0;font-weight:650}.layout-preview-page__example[data-v-460a9bb1]{--layout-preview-height:100cqb;--poster-max-width:min(44rem, 100cqb)}.layout-preview-page__example[data-v-460a9bb1] .poster-stage{min-block-size:100%}@media (width<=30rem){.layout-preview-page__header[data-v-460a9bb1]{grid-template-columns:1fr 1fr}.layout-preview-page__header h1[data-v-460a9bb1]{grid-area:2/1/auto/-1}.layout-preview-page__header a[data-v-460a9bb1]:last-child{grid-area:1/2}}</style><style>.docs-app-window-stage[data-v-6e9e3d02]{min-block-size:0;min-inline-size:0;padding:clamp(var(--opus-space-sm),3vmin,var(--opus-space-2xl));background:var(--playground-shell-surface);grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;display:grid}.docs-app-window[data-v-6e9e3d02]{box-sizing:border-box;overscroll-behavior:contain;border:var(--opus-frame-border-width) solid var(--opus-color-divider);border-radius:var(--opus-radius-lg);background:var(--opus-color-surface);block-size:min(100%,54rem);inline-size:min(100%,88rem);box-shadow:var(--opus-shadow-elevated);overflow:auto;container-type:size}.docs-app-window[data-v-6e9e3d02]:focus-visible{outline:var(--opus-focus-ring-width) solid var(--opus-color-focus);outline-offset:calc(-1 * var(--opus-focus-ring-width))}</style><style>.layout-example-preview[data-v-d3a78be1]{--layout-example-height:var(--layout-preview-height,max(var(--layout-example-min-height,36rem), 56.25cqi));--opus-dashboard-height:var(--layout-example-height);--opus-workspace-height:var(--layout-example-height);inline-size:100%;min-inline-size:0;container-type:inline-size}.layout-example-preview--compact[data-v-d3a78be1]{--layout-example-min-height:24rem}.layout-example-preview[data-v-d3a78be1] .dashboard-project-layout:has(>.dashboard-project-layout__header){--opus-dashboard-height:calc(var(--layout-example-height) - var(--opus-dashboard-navbar-height,3.5rem))}</style><style>.dashboard-aside__items[data-v-3b43b2be]{gap:var(--opus-space-sm);margin:0;padding:0;list-style:none;display:grid}</style><link rel="preload" as="fetch" crossorigin="anonymous" href="/layout-preview/dashboard-aside/_payload.json?_b=911b10d7-af9e-47bb-bb80-7db654b479e7"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DdMhMSy9.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/_LaW2S1G.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DlJc-OQ_.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/Bdbi6751.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/5mFTWON5.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DrNzbpED.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DYEMl8IE.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/CqYOEeAb.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/D-rJxyvC.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BEpcEohq.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/COXOwiL9.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/vqBZUct1.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/3cdi5r4H.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BN3kAYRl.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/FhtlOEQn.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DWuCNkZu.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BwdalXyn.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/iqlH9EcH.js"><script type="module" src="/_nuxt/DdMhMSy9.js" crossorigin></script><meta property="og:site_name" content="Sectile Opus"><meta property="og:title" content="Sectile Opus"><link rel="icon" type="image/svg+xml" sizes="any" href="/opus-icon.svg"><meta name="description" content="선택한 항목의 상세 정보를 aside 슬롯에 배치합니다."></head><body><div id="__nuxt"><!--[--><div data-opus-theme="v-0" style="color-scheme:light;" class="playground-theme"><!--[--><!--[--><!--[--><!--[--><!--[--><!--[--><!--[--><main class="layout-preview-page" data-v-460a9bb1><header class="layout-preview-page__header" data-v-460a9bb1><a class="opus-anchor" href="/components/dashboard#usage" data-v-460a9bb1><span class="opus-item-icon opus-anchor__icon" aria-hidden="true" data-v-84dfed30><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false" data-v-84dfed30><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></span><!--[-->예제 목록<!--]--></a><h1 data-v-460a9bb1>목록 옆에 상세 패널 배치하기</h1><a class="opus-anchor" href="/components/dashboard?code=dashboard-aside#dashboard-aside" data-v-460a9bb1><span class="opus-item-icon opus-anchor__icon" aria-hidden="true" data-v-84dfed30><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2" aria-hidden="true" focusable="false" data-v-84dfed30><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span><!--[-->예제 코드<!--]--></a></header><div class="docs-app-window-stage" data-v-460a9bb1 data-v-6e9e3d02><div class="docs-app-window" role="region" aria-label="목록 옆에 상세 패널 배치하기" tabindex="0" data-v-6e9e3d02><!--[--><div class="layout-example-preview layout-preview-page__example" data-v-460a9bb1 data-v-d3a78be1><!--[--><div class="opus-dashboard" data-variant="inset" data-v-460a9bb1 data-v-7fedc542 data-v-3b43b2be><div class="opus-dashboard__layout" style="" data-v-7fedc542><span class="opus-dashboard__basis" aria-hidden="true" data-v-7fedc542></span><!----><div class="opus-dashboard__content opus-dashboard__content--split" data-v-7fedc542><div class="opus-dashboard__primary" data-v-7fedc542><!--[--><div class="opus-dashboard-panel" data-variant="plain" data-v-45046d92 data-v-3b43b2be><header class="opus-dashboard-panel__header" data-v-45046d92><!--[--><div class="opus-dashboard-navbar" data-v-a43fc53a data-v-3b43b2be><!----><div class="opus-dashboard-navbar__content" data-v-a43fc53a><!--[--><span class="opus-control-text" data-opus-control-size="sm" data-v-3b43b2be><!--[-->항목 목록<!--]--></span><!--]--></div><!----></div><!--]--><!--[--><!--]--></header><!----><div class="opus-dashboard-panel__body" data-v-45046d92><!--[--><ul class="dashboard-aside__items" role="list" aria-label="항목 목록" data-v-3b43b2be><!--[--><li data-v-3b43b2be><button data-opus-feedback="suppressed" aria-pressed="true" data-state="checked" data-scope="toggle-button" data-part="root" type="button" aria-label="파일" data-opus-style-role="button" data-opus-style-slot="root" class="opus-button" data-opus-control-size="lg" data-size="lg" data-variant="soft" data-opus-button-layout="inline" data-block="true" data-v-3b43b2be><span data-opus-style-role="button" data-opus-style-slot="content" class="opus-button__content"><span data-opus-style-role="button" data-opus-style-slot="icon" class="opus-button__icon" aria-hidden="true"><!--[--><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file" aria-hidden="true" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path></svg><!--]--></span><!--[--><!--[--><!--[-->파일<!--]--><!--]--><!--]--><!----></span><!----></button></li><li data-v-3b43b2be><button aria-pressed="false" data-state="unchecked" data-scope="toggle-button" data-part="root" type="button" aria-label="폴더" data-opus-style-role="button" data-opus-style-slot="root" class="opus-button" data-opus-control-size="lg" data-size="lg" data-variant="outline" data-opus-button-layout="inline" data-block="true" data-v-3b43b2be><span data-opus-style-role="button" data-opus-style-slot="content" class="opus-button__content"><span data-opus-style-role="button" data-opus-style-slot="icon" class="opus-button__icon" aria-hidden="true"><!--[--><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><!--]--></span><!--[--><!--[--><!--[-->폴더<!--]--><!--]--><!--]--><!----></span><!----></button></li><!--]--></ul><!--]--></div><!----></div><!--]--></div><div class="opus-dashboard__aside" data-v-7fedc542><!--[--><aside class="opus-dashboard-panel" data-variant="plain" aria-label="선택한 항목" data-v-45046d92 data-v-3b43b2be><header class="opus-dashboard-panel__header" data-v-45046d92><!--[--><div class="opus-dashboard-navbar" data-v-a43fc53a data-v-3b43b2be><!----><div class="opus-dashboard-navbar__content" data-v-a43fc53a><!--[--><span class="opus-control-text" data-opus-control-size="sm" data-v-3b43b2be><!--[-->항목 상세<!--]--></span><!--]--></div><!----></div><!--]--><!--[--><!--]--></header><!----><div class="opus-dashboard-panel__body" data-v-45046d92><!--[--><!--[--><p data-v-3b43b2be>검토 체크리스트.pdf</p><!--]--><!--]--></div><!----></aside><!--]--></div></div></div></div><!--]--></div><!--]--></div></div></main><!--]--><!--]--><!----><!--]--><!----><!--]--><!--]--><!--]--><!--]--></div><!--]--></div><div id="teleports"></div><script>window.__NUXT__={};window.__NUXT__.config={public:{siteUrl:"https://sectile.github.io"},app:{baseURL:"/",buildId:"911b10d7-af9e-47bb-bb80-7db654b479e7",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" data-src="/layout-preview/dashboard-aside/_payload.json?_b=911b10d7-af9e-47bb-bb80-7db654b479e7">[{"state":1,"serverRendered":4,"path":5,"prerenderedAt":6},["Reactive",2],{"$sdocs-sidebar-collapsed":3},false,true,"\u002Flayout-preview\u002Fdashboard-aside",1796986781939]</script></body></html>

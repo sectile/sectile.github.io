@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";import{a as t,i as n,n as r,r as i}from"./B0x7H_91.js";function a(e,n,r){let a=t(n,r);return a&&{parts:i(e,a.parts),api:i(e,a.api)}}function o(){return(o=e((()=>{r(),n()})))()}o();export{a as standalonePageReference};

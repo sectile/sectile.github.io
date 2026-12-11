@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";import{lt as t,ot as n,pt as r}from"./5mFTWON5.js";import{as as i,os as a}from"./CqYOEeAb.js";function o(e,t,a,o,s){return n(i,r(s,t,{as:e.as,asChild:e.asChild,"data-scope":`form`,"data-part":o}),{default:()=>a.default?.()})}var s;function c(){return(c=e((()=>{t(),a(),s={as:{type:[String,Object,Function],default:`div`},asChild:{type:Boolean,default:!1}}})))()}export{s as n,o as r,c as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";var t;function n(){return(n=e((()=>{t={"type:c3997fe8e1eb6847":{declaration:`type Year = Pick<DateValue, 'year'>`,relatedTypes:[`date-value`]},"type:444455bee93e8341":{declaration:`type YearMonth = Pick<DateValue, 'year' | 'month'>`,relatedTypes:[`date-value`]}}})))()}n();export{t as default};

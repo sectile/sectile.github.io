@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{n as e,t}from"./DlJc-OQ_.js";import{n,t as r}from"./_LaW2S1G.js";import{J as i,Vt as a,lt as o,q as s,wt as c}from"./5mFTWON5.js";import{n as l,t as u}from"./C-7LJbT1.js";var d=e({default:()=>m});function f(e,t){return c(),i(u,{width:148,height:105,rulers:{unit:`mm`},interactive:!1},{default:a(()=>[...t[0]||=[s(`span`,null,`A6 용지`,-1)]]),_:1})}var p,m;function h(){return(h=t((()=>{o(),l(),n(),p={},m=Object.assign(r(p,[[`render`,f]]),{__name:`ExamplesCanvasViewportStaticExample`})})))()}export{d as n,h as r,m as t};

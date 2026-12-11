@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sectile.github.io/sitemap.xml

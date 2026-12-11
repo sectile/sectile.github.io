@@ -1,0 +1,165 @@
+<!DOCTYPE html><html  lang="ko" data-docs-theme="light" style=""><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>속성 패널에서 캔버스 요소 편집하기 | Sectile Opus</title><script type="importmap">{"imports":{"#entry":"/_nuxt/DdMhMSy9.js"}}</script><style id="docs-document-layout">/* The document grid and outline visibility are needed in the first HTML response. */
+.playground-document-region {
+  container: playground-document / inline-size;
+}
+
+.playground-document {
+  display: grid;
+  grid-template:
+    "header outline" auto
+    "content outline" 1fr
+    / minmax(0, 1fr) 11rem;
+  align-items: start;
+  gap: var(--opus-space-3xl) clamp(var(--opus-space-2xl), 4vw, 3rem);
+  max-inline-size: 76rem;
+  margin-inline: auto;
+}
+
+.playground-document__header {
+  grid-area: header;
+}
+
+.playground-document__content {
+  grid-area: content;
+  min-inline-size: 0;
+}
+
+.playground-document__outline {
+  --playground-outline-top: calc(var(--playground-sticky-height) + var(--opus-space-xl));
+  --playground-outline-height: calc(100dvh - var(--playground-outline-top) - var(--opus-space-xl));
+  position: sticky;
+  grid-area: outline;
+  inset-block-start: var(--playground-outline-top);
+  box-sizing: border-box;
+  max-block-size: var(--playground-outline-height);
+  padding-block: 0.375rem;
+}
+
+.playground-outline nav[data-playground-outline-empty],
+.playground-outline__toggle {
+  display: none;
+}
+
+/* Leave room for split previews, the outline, and their gutters. */
+@container playground-document (inline-size < 65rem) {
+  .playground-document {
+    grid-template:
+      "header"
+      "outline"
+      "content"
+      / minmax(0, 1fr);
+    gap: var(--opus-space-xl);
+  }
+
+  .playground-document__outline {
+    position: static;
+    max-block-size: none;
+  }
+
+  .playground-outline__title {
+    display: none;
+  }
+
+  .playground-outline__toggle {
+    display: block;
+  }
+
+  .playground-outline__content {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--opus-motion-standard) var(--opus-ease-out);
+  }
+
+  .playground-outline__content:not([data-expanded]) {
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+
+  .playground-outline__clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+}
+</style><link rel="stylesheet" href="/_nuxt/app.DqrSXk7P.css" crossorigin><link rel="stylesheet" href="/_nuxt/entry.CQLFr77j.css" crossorigin><link rel="stylesheet" href="/_nuxt/app._uDfc4Y4.css" crossorigin><link rel="stylesheet" href="/_nuxt/_example_.BCMukLNh.css" disabled><link rel="stylesheet" href="/_nuxt/LayoutExamplePreview.C9-SQQgP.css" disabled><link rel="stylesheet" href="/_nuxt/DocsAppWindow.CVowlmoT.css" disabled><link rel="stylesheet" href="/_nuxt/WorkspacePropertyExample.CCp8vC5i.css" disabled><style>.playground-dashboard,html{--playground-navbar-size:max(3.5rem, var(--opus-control-height-small) + 2 * var(--opus-space-sm));--playground-header-size:calc(var(--playground-navbar-size) + var(--opus-frame-border-width));--playground-section-bar-size:calc(var(--opus-control-height) + 2 * var(--opus-space-md) + var(--opus-frame-border-width))}html{--playground-section-title-size:clamp(1.375rem, 1.15rem + .8vw, 1.625rem);--playground-section-title-weight:750;--playground-section-title-tracking:-.025em;--playground-example-title-size:var(--opus-font-size-lg);--playground-scroll-padding:var(--playground-header-size);scroll-padding-block-start:var(--playground-scroll-padding);scroll-padding-block-end:var(--opus-space-sm)}body{margin:0}.playground-theme{background:var(--playground-shell-surface);min-block-size:100dvh;color:var(--opus-color-text);font-family:var(--opus-font-sans);line-height:var(--opus-line-height-body)}.playground-skip{z-index:4;padding:.625rem var(--opus-space-md);background:var(--opus-color-surface);color:var(--opus-color-text);position:fixed;inset-block-start:var(--opus-space-sm);inset-inline-start:var(--opus-space-sm)}.playground-skip:not(:focus){clip-path:inset(50%);white-space:nowrap;overflow:hidden}.playground-brand{align-items:center;gap:var(--opus-space-sm);max-inline-size:100%;min-block-size:var(--opus-control-height);color:var(--opus-color-text);text-decoration:none;display:inline-flex}.playground-brand__wordmark{letter-spacing:-.01em;text-overflow:ellipsis;white-space:nowrap;font-size:1.125rem;font-weight:700;overflow:hidden}.playground-brand--compact{inline-size:var(--opus-control-height);justify-content:center}.playground-skip:focus-visible{outline:var(--opus-focus-ring-width) solid var(--opus-color-focus);outline-offset:var(--opus-focus-ring-offset)}.playground-sidebar-link{min-inline-size:0}.playground-main{--playground-sticky-height:calc(var(--opus-dashboard-panel-sticky-offset,var(--opus-dashboard-frame-offset,0px)) + var(--playground-header-size));min-block-size:100%}.opus-dashboard__sidebar>.docs-section-sidebar .opus-dashboard-sidebar__collapse{display:none}.playground-sidebar-toggle{min-inline-size:var(--opus-control-height-small);place-items:center;display:inline-grid}@container opus-dashboard-panel (inline-size>42rem){.playground-main.opus-dashboard-panel:has(>.opus-dashboard-panel__sidebar)>.opus-dashboard-panel__header[data-sticky]{grid-column:2}.playground-main.opus-dashboard-panel:has(>.opus-dashboard-panel__sidebar)>.opus-dashboard-panel__sidebar{grid-row:1/4}.playground-main>.opus-dashboard-panel__sidebar>.docs-panel-navigation{block-size:var(--opus-dashboard-available-height);position:sticky;inset-block-start:var(--opus-dashboard-frame-offset,0)}}.playground-document:focus{outline:none}.playground-location{gap:var(--opus-space-sm);color:var(--opus-color-text-muted);flex-wrap:wrap;margin:0;font-weight:650}.playground-location span[aria-hidden]{color:var(--opus-color-border-strong)}.playground-document__header{border-block-end:1px solid var(--opus-color-divider);padding-block-end:1.75rem}.playground-document__content :where(p>code,p>a>code,li>code){border-radius:var(--opus-radius-xs);background:var(--opus-color-surface-muted);font-family:var(--opus-font-mono);overflow-wrap:anywhere;padding:.08em .3em;font-size:.875em}.docs-index__items{gap:var(--opus-space-xs) var(--opus-space-lg);grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));margin:0;padding:0;list-style:none;display:grid}.docs-index__items li{min-inline-size:0;padding-block:var(--opus-space-xs);border-block-start:1px solid var(--opus-color-divider);overflow-wrap:anywhere}.docs-index__items code{font-size:var(--opus-font-size-metadata)}.docs-index__items p{margin:var(--opus-space-2xs) 0 0;color:var(--opus-color-text-muted);font-size:var(--opus-font-size-body-sm)}.playground-document h1{letter-spacing:-.045em;overflow-wrap:anywhere;margin:0;font-size:clamp(2rem,5vw,3.25rem);line-height:1.1}.playground-intro{max-inline-size:52ch;margin:var(--opus-space-md) 0 0;word-break:keep-all}.playground-intro,.playground-related{color:var(--opus-color-text-muted);overflow-wrap:anywhere}.playground-related{align-items:baseline;gap:.375rem var(--opus-space-md);font-size:var(--opus-font-size-body-sm);flex-wrap:wrap;margin-block-start:var(--opus-space-lg);display:flex}[data-playground-heading]{scroll-margin-block-start:2rem}.playground-document [data-playground-heading]:focus-visible{outline:var(--opus-focus-ring-width) solid var(--opus-color-focus);outline-offset:var(--opus-space-2xs)}@container opus-dashboard (inline-size<=42rem){.playground-dashboard[data-variant=flush] .playground-main{--opus-dashboard-panel-sticky-offset:var(--playground-sidebar-height,var(--playground-section-bar-size))}.playground-navbar>.opus-dashboard-navbar__leading{display:none}}@media (width<=42rem){html{--playground-scroll-padding:calc(var(--playground-section-bar-size) + var(--playground-header-size))}}</style><style>:where(code,pre,kbd,samp){font-family:var(--opus-font-mono);font-variant-ligatures:none}html[data-docs-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}html[data-docs-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}.playground-theme{--playground-shell-surface:var(--lightningcss-light,color-mix(in srgb, var(--opus-color-surface-muted) 94%, var(--opus-color-text)))var(--lightningcss-dark,color-mix(in srgb, var(--opus-color-surface) 74%, #000));--playground-navigation-surface:var(--lightningcss-light,var(--opus-color-surface-muted))var(--lightningcss-dark,color-mix(in srgb, var(--opus-color-surface) 86%, #000));--playground-document-surface:var(--lightningcss-light,#fff)var(--lightningcss-dark,var(--opus-color-surface));--playground-code-surface:var(--lightningcss-light,color-mix(in srgb, var(--playground-document-surface) 70%, var(--opus-color-surface-muted)))var(--lightningcss-dark,color-mix(in srgb, var(--playground-document-surface) 95%, var(--opus-color-text)));--playground-code-header-surface:var(--playground-navigation-surface);--playground-code-gutter-surface:color-mix(in srgb, var(--playground-code-header-surface) 94%, var(--opus-color-text));--playground-demo-surface:var(--lightningcss-light,color-mix(in srgb, var(--opus-color-surface-muted) 97%, var(--opus-color-text)))var(--lightningcss-dark,var(--opus-color-surface-muted))}.docs-reference-frame{border:var(--opus-frame-border-width) solid var(--opus-color-divider);border-radius:var(--opus-radius-md);overflow:clip}.docs-reference-types{gap:var(--opus-space-sm);grid-template-columns:minmax(0,1fr);margin:0;padding:0;list-style:none;display:grid}:where(.playground-document__content,[data-scope=tooltip][data-part=content]) kbd:not(:where([data-part=item]>kbd)){border:var(--opus-frame-border-width) solid var(--opus-color-border);border-radius:var(--opus-radius-xs);background:var(--opus-color-surface-muted);font-family:var(--opus-font-mono);white-space:nowrap;padding-inline:.35em;font-size:.875em;line-height:1.4;display:inline-block}.shiki span{color:var(--shiki-light,inherit)}html[data-docs-theme=dark] .shiki span{color:var(--shiki-dark,inherit)}</style><style>.docs-guide{grid-template-columns:minmax(0,1fr);gap:clamp(3rem,5vw,4.5rem);padding-block-end:var(--opus-space-3xl);display:grid}.docs-guide h2[data-playground-heading]{font-size:var(--playground-section-title-size);font-weight:var(--playground-section-title-weight);letter-spacing:var(--playground-section-title-tracking);margin:0;line-height:1.3}.docs-guide h3{margin:var(--opus-space-xl) 0 0;font-size:1.0625rem}.docs-guide p{margin:var(--opus-space-sm) 0;word-break:keep-all;overflow-wrap:anywhere}.docs-guide>section>.playground-example{margin-block:var(--opus-space-2xl) 0}.docs-guide>section>h2+.playground-example{margin-block-start:var(--opus-space-md)}.docs-guide__code{border:1px solid var(--opus-color-border);border-radius:var(--opus-radius-md);min-inline-size:0}.docs-guide__code+.docs-guide__code{margin-block-start:var(--opus-space-sm)}.docs-guide-facts{margin:var(--opus-space-md) 0 0}.docs-guide-facts>div{gap:var(--opus-space-2xs) var(--opus-space-lg);padding-block:var(--opus-space-md);grid-template-columns:minmax(10rem,23%) minmax(0,1fr);display:grid}.docs-guide-facts dt{font-weight:700}.docs-guide-facts code{font-size:var(--opus-font-size-metadata)}.docs-guide-facts dd{color:var(--opus-color-text-muted);overflow-wrap:anywhere;word-break:keep-all;margin:0}@media (width<=40rem){.docs-guide-facts>div{grid-template-columns:minmax(0,1fr)}}.docs-guide-list{gap:var(--opus-space-xs);margin:var(--opus-space-md) 0;word-break:keep-all;overflow-wrap:anywhere;padding-inline-start:var(--opus-space-xl);display:grid}</style><style>/* The document grid and outline visibility are needed in the first HTML response. */
+.playground-document-region {
+  container: playground-document / inline-size;
+}
+
+.playground-document {
+  display: grid;
+  grid-template:
+    "header outline" auto
+    "content outline" 1fr
+    / minmax(0, 1fr) 11rem;
+  align-items: start;
+  gap: var(--opus-space-3xl) clamp(var(--opus-space-2xl), 4vw, 3rem);
+  max-inline-size: 76rem;
+  margin-inline: auto;
+}
+
+.playground-document__header {
+  grid-area: header;
+}
+
+.playground-document__content {
+  grid-area: content;
+  min-inline-size: 0;
+}
+
+.playground-document__outline {
+  --playground-outline-top: calc(var(--playground-sticky-height) + var(--opus-space-xl));
+  --playground-outline-height: calc(100dvh - var(--playground-outline-top) - var(--opus-space-xl));
+  position: sticky;
+  grid-area: outline;
+  inset-block-start: var(--playground-outline-top);
+  box-sizing: border-box;
+  max-block-size: var(--playground-outline-height);
+  padding-block: 0.375rem;
+}
+
+.playground-outline nav[data-playground-outline-empty],
+.playground-outline__toggle {
+  display: none;
+}
+
+/* Leave room for split previews, the outline, and their gutters. */
+@container playground-document (inline-size < 65rem) {
+  .playground-document {
+    grid-template:
+      "header"
+      "outline"
+      "content"
+      / minmax(0, 1fr);
+    gap: var(--opus-space-xl);
+  }
+
+  .playground-document__outline {
+    position: static;
+    max-block-size: none;
+  }
+
+  .playground-outline__title {
+    display: none;
+  }
+
+  .playground-outline__toggle {
+    display: block;
+  }
+
+  .playground-outline__content {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--opus-motion-standard) var(--opus-ease-out);
+  }
+
+  .playground-outline__content:not([data-expanded]) {
+    visibility: hidden;
+    grid-template-rows: 0fr;
+  }
+
+  .playground-outline__clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+}
+</style><style>.layout-preview-page[data-v-460a9bb1]{background:var(--playground-document-surface);grid-template-rows:auto minmax(0,1fr);block-size:100dvh;display:grid}.layout-preview-page__header[data-v-460a9bb1]{align-items:center;gap:var(--opus-space-sm) var(--opus-space-md);padding:var(--opus-space-sm) var(--opus-space-lg);border-block-end:1px solid var(--opus-color-divider);grid-template-columns:1fr minmax(0,auto) 1fr;display:grid}.layout-preview-page__header a[data-v-460a9bb1]{justify-self:start}.layout-preview-page__header a[data-v-460a9bb1]:last-child{justify-self:end}.layout-preview-page__header h1[data-v-460a9bb1]{font-size:var(--opus-font-size-body);margin:0;font-weight:650}.layout-preview-page__example[data-v-460a9bb1]{--layout-preview-height:100cqb;--poster-max-width:min(44rem, 100cqb)}.layout-preview-page__example[data-v-460a9bb1] .poster-stage{min-block-size:100%}@media (width<=30rem){.layout-preview-page__header[data-v-460a9bb1]{grid-template-columns:1fr 1fr}.layout-preview-page__header h1[data-v-460a9bb1]{grid-area:2/1/auto/-1}.layout-preview-page__header a[data-v-460a9bb1]:last-child{grid-area:1/2}}</style><style>.docs-app-window-stage[data-v-6e9e3d02]{min-block-size:0;min-inline-size:0;padding:clamp(var(--opus-space-sm),3vmin,var(--opus-space-2xl));background:var(--playground-shell-surface);grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;display:grid}.docs-app-window[data-v-6e9e3d02]{box-sizing:border-box;overscroll-behavior:contain;border:var(--opus-frame-border-width) solid var(--opus-color-divider);border-radius:var(--opus-radius-lg);background:var(--opus-color-surface);block-size:min(100%,54rem);inline-size:min(100%,88rem);box-shadow:var(--opus-shadow-elevated);overflow:auto;container-type:size}.docs-app-window[data-v-6e9e3d02]:focus-visible{outline:var(--opus-focus-ring-width) solid var(--opus-color-focus);outline-offset:calc(-1 * var(--opus-focus-ring-width))}</style><style>.layout-example-preview[data-v-d3a78be1]{--layout-example-height:var(--layout-preview-height,max(var(--layout-example-min-height,36rem), 56.25cqi));--opus-dashboard-height:var(--layout-example-height);--opus-workspace-height:var(--layout-example-height);inline-size:100%;min-inline-size:0;container-type:inline-size}.layout-example-preview--compact[data-v-d3a78be1]{--layout-example-min-height:24rem}.layout-example-preview[data-v-d3a78be1] .dashboard-project-layout:has(>.dashboard-project-layout__header){--opus-dashboard-height:calc(var(--layout-example-height) - var(--opus-dashboard-navbar-height,3.5rem))}</style><style>.poster-workspace[data-v-1b219daf]{--opus-workspace-height:auto;--opus-workspace-mobile-stage-height:21rem}.poster-stage[data-v-1b219daf]{min-block-size:clamp(var(--opus-workspace-mobile-stage-height),50cqi,24rem);padding:var(--opus-space-md);place-items:center}.poster[data-v-1b219daf],.poster-stage[data-v-1b219daf]{box-sizing:border-box;display:grid}.poster[data-v-1b219daf]{--poster-inline-inset:5.5556%;inline-size:min(100%,var(--poster-max-width,30rem));aspect-ratio:360/220;padding-block:var(--opus-space-md);border:1px solid var(--opus-color-border);border-radius:var(--opus-radius-sm);background:var(--opus-color-accent-soft);color:var(--opus-color-accent);align-content:center;position:relative;container-type:inline-size}.poster[data-v-1b219daf]:before{inset:8% var(--poster-inline-inset);opacity:0;pointer-events:none;content:"";border:1px dashed;position:absolute}.poster[data-guides][data-v-1b219daf]:before{opacity:.35}.poster__content[data-v-1b219daf]{gap:var(--opus-space-sm);margin-inline:var(--poster-inline-inset);display:grid}.poster__date[data-v-1b219daf],.poster__title[data-v-1b219daf]{margin:0}.poster__date[data-v-1b219daf]{font-size:var(--opus-font-size-metadata)}.poster__title[data-v-1b219daf]{box-sizing:border-box;outline-offset:2px;word-break:keep-all;overflow-wrap:anywhere;outline:1px solid;font-size:clamp(.875rem,6.67cqi,2.75rem);font-weight:700;line-height:1.15}</style><link rel="preload" as="fetch" crossorigin="anonymous" href="/layout-preview/workspace-property/_payload.json?_b=911b10d7-af9e-47bb-bb80-7db654b479e7"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DdMhMSy9.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/_LaW2S1G.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DlJc-OQ_.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/Bdbi6751.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/5mFTWON5.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DrNzbpED.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DYEMl8IE.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/CqYOEeAb.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/D-rJxyvC.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BEpcEohq.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/COXOwiL9.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/vqBZUct1.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/3cdi5r4H.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BN3kAYRl.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/CCmQ8Doy.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/D6DxUqYG.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DsdCzu4M.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/EAqw7Vcc.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/Cmzfpbb9.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BPg8s8hS.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/abWSzIB6.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/C2C0m3YG.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/CBmuaJ1Q.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BcwaMAB3.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BrMc08Jt.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/DI6M23qB.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BgLi8kQH.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/CEM1VMcM.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BiaS54Ew.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/Dgw82RPJ.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BinqbZl-.js"><link rel="modulepreload" as="script" crossorigin href="/_nuxt/BXAacCTT.js"><script type="module" src="/_nuxt/DdMhMSy9.js" crossorigin></script><meta property="og:site_name" content="Sectile Opus"><meta property="og:title" content="Sectile Opus"><link rel="icon" type="image/svg+xml" sizes="any" href="/opus-icon.svg"><meta name="description" content="속성 패널에서 캔버스 요소를 편집하고 도구 레일에서 가이드를 전환합니다."></head><body><div id="__nuxt"><!--[--><div data-opus-theme="v-0" style="color-scheme:light;" class="playground-theme"><!--[--><!--[--><!--[--><!--[--><!--[--><!--[--><!--[--><main class="layout-preview-page" data-v-460a9bb1><header class="layout-preview-page__header" data-v-460a9bb1><a class="opus-anchor" href="/components/workspace#usage" data-v-460a9bb1><span class="opus-item-icon opus-anchor__icon" aria-hidden="true" data-v-84dfed30><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true" focusable="false" data-v-84dfed30><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></span><!--[-->예제 목록<!--]--></a><h1 data-v-460a9bb1>속성 패널에서 캔버스 요소 편집하기</h1><a class="opus-anchor" href="/components/workspace?code=workspace-property#workspace-property" data-v-460a9bb1><span class="opus-item-icon opus-anchor__icon" aria-hidden="true" data-v-84dfed30><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2" aria-hidden="true" focusable="false" data-v-84dfed30><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span><!--[-->예제 코드<!--]--></a></header><div class="docs-app-window-stage" data-v-460a9bb1 data-v-6e9e3d02><div class="docs-app-window" role="region" aria-label="속성 패널에서 캔버스 요소 편집하기" tabindex="0" data-v-6e9e3d02><!--[--><div class="layout-example-preview layout-preview-page__example" data-v-460a9bb1 data-v-d3a78be1><!--[--><div class="opus-workspace poster-workspace" data-v-460a9bb1 data-v-563f0e3d data-v-1b219daf><header class="opus-workspace__header" data-v-563f0e3d><!--[--><div class="opus-workspace-header" data-v-23c12716 data-v-1b219daf><div class="opus-workspace-header__leading" data-v-23c12716><strong class="opus-workspace-header__title" data-v-23c12716>워크숍 포스터</strong><!--[--><!--]--></div><!----></div><!--]--></header><div class="opus-workspace__body" data-tools="visible" data-inspector="visible" data-v-563f0e3d><div class="opus-workspace__tools" data-v-563f0e3d><!--[--><div class="opus-workspace-tool-rail" data-v-54b20ade data-v-1b219daf><span class="opus-workspace-tool-rail__basis" aria-hidden="true" data-v-54b20ade></span><div class="opus-workspace-tool-rail__toolbar" role="toolbar" aria-orientation="vertical" dir="ltr" aria-label="포스터 도구" tabindex="-1" data-scope="toolbar" data-part="root" data-orientation="vertical" data-v-54b20ade><!--[--><button title="안전 여백 표시" aria-label="안전 여백 표시" data-opus-feedback="suppressed" type="button" aria-pressed="true" tabindex="0" data-sectile-toolbar-id="guides" data-scope="toolbar" data-part="item" data-pressed data-v-1b219daf><!--[--><span class="opus-item-icon" aria-hidden="true" data-v-84dfed30><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan" aria-hidden="true" focusable="false" data-v-84dfed30><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path></svg></span><!--[--><!--]--><!--]--></button><!--]--></div></div><!--]--></div><div class="opus-workspace__stage" role="region" aria-label="워크숍 포스터 미리보기" tabindex="0" data-v-563f0e3d><!--[--><div class="opus-workspace-stage" data-v-b9aa8106 data-v-1b219daf><!----><div class="opus-workspace-stage__body opus-scrollbar" data-v-b9aa8106><!--[--><div class="poster-stage" data-v-1b219daf><article class="poster" data-guides="true" aria-label="가을 디자인 워크숍 포스터" data-v-1b219daf><div class="poster__content" data-v-1b219daf><p class="poster__date" data-v-1b219daf>10월 17일, 성수 스튜디오</p><p class="poster__title" style="inline-size:77.5%;" data-v-1b219daf> 가을 디자인 워크숍 </p></div></article></div><!--]--></div></div><!--]--></div><aside class="opus-workspace__inspector" aria-label="제목 영역 속성" data-v-563f0e3d><!--[--><div class="opus-workspace-inspector" data-v-a08ed188 data-v-1b219daf><header class="opus-workspace-inspector__header" data-v-a08ed188><h2 data-v-a08ed188>제목 영역</h2><!--[--><!--]--></header><div class="opus-scroll-area opus-workspace-inspector__scroll" data-axis="vertical" data-v-f43c2ed2 data-v-a08ed188><div class="opus-scroll-area__frame" data-v-f43c2ed2><!----><div class="opus-scroll-area__scrollport" style="" data-v-f43c2ed2><div id="v-0-0" class="opus-scroll-area__viewport opus-scrollbar" data-scrollbar="thin" role="region" aria-label="제목 영역" tabindex="0" data-v-f43c2ed2><div class="opus-scroll-fade opus-scroll-area__content" style="" data-v-11e50581 data-v-f43c2ed2><!--[--><!--[--><div class="opus-workspace-inspector__body" data-v-a08ed188><!--[--><section class="opus-workspace-inspector-section" data-v-9f1376b3 data-v-1b219daf><h3 data-v-9f1376b3>크기</h3><!--[--><dl class="opus-description-list" data-density="compact" data-layout="inline" style="--opus-description-align:center;--opus-description-column-count:1;" data-v-6d1ada0e data-v-1b219daf><!--[--><div class="opus-description-list__row" data-v-6d1ada0e><dt data-v-6d1ada0e><label for="v-0-1-%22width%22" data-v-6d1ada0e><!--[--><!--[-->가로<!--]--><!--]--></label></dt><dd data-v-6d1ada0e><!--[--><span class="opus-number-control" style="" data-v-1b219daf><input id="v-0-1-%22width%22" aria-describedby="v-0-2" data-scope="number-field" data-part="input" type="text" inputmode="decimal" value="248"><span id="v-0-2" class="opus-numeric-unit">px</span><!----></span><!--]--></dd></div><!--]--></dl><!--]--></section><!--]--></div><!--]--><!--]--></div></div><!----></div><!----></div><!--[--><!--]--></div></div><!--]--></aside></div><footer class="opus-workspace__status" data-v-563f0e3d><!--[--><div class="opus-status-bar" data-v-612957b0 data-v-1b219daf><div class="opus-status-bar__leading" data-v-612957b0><!--[--><span class="opus-status-bar-text" data-v-bb7a9585 data-v-1b219daf><!----><span class="opus-status-bar-text__label" data-v-bb7a9585>캔버스 크기</span><span class="opus-overflow-text" data-v-2915dcb0 data-v-bb7a9585><span class="opus-overflow-text__viewport" data-v-2915dcb0><span class="opus-overflow-text__track" style="" data-v-2915dcb0><!--[-->360 × 220 px<!--]--></span></span><!----></span></span><!--]--></div><div class="opus-status-bar__trailing" data-v-612957b0><!--[--><span class="opus-status-bar-text" role="status" data-v-bb7a9585 data-v-1b219daf><!----><!----><span class="opus-overflow-text" data-v-2915dcb0 data-v-bb7a9585><span class="opus-overflow-text__viewport" data-v-2915dcb0><span class="opus-overflow-text__track" style="" data-v-2915dcb0><!--[-->제목 너비 248 px<!--]--></span></span><!----></span></span><!--]--></div></div><!--]--></footer></div><!--]--></div><!--]--></div></div></main><!--]--><!--]--><!----><!--]--><!----><!--]--><!--]--><!--]--><!--]--></div><!--]--></div><div id="teleports"></div><script>window.__NUXT__={};window.__NUXT__.config={public:{siteUrl:"https://sectile.github.io"},app:{baseURL:"/",buildId:"911b10d7-af9e-47bb-bb80-7db654b479e7",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" data-src="/layout-preview/workspace-property/_payload.json?_b=911b10d7-af9e-47bb-bb80-7db654b479e7">[{"state":1,"serverRendered":4,"path":5,"prerenderedAt":6},["Reactive",2],{"$sdocs-sidebar-collapsed":3},false,true,"\u002Flayout-preview\u002Fworkspace-property",1796986781966]</script></body></html>

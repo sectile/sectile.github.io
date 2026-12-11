@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";function t(e,t=[]){return e.normalizeExpansion(t)}function n(e,t,n,i){if(i.isLeaf(t)!==!1||e.has(t)===n)return e;let a=n?[...e.ids,t]:e.ids.filter(e=>e!==t),o=i.normalizeExpansion(a);return r(e,o)?e:o}function r(e,t){return e.ids.length===t.ids.length&&e.ids.every((e,n)=>e===t.ids[n])}function i(){return(i=e((()=>{})))()}export{i as n,n as r,t};

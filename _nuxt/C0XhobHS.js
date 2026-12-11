@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";var t;function n(){return(n=e((()=>{t={"ko-messages":{type:`OpusMessages`,description:"Korean built-in text for every area; pass it to `AppProvider` as `messages`.",relatedTypes:[`opus-messages`]}}})))()}n();export{t as default};

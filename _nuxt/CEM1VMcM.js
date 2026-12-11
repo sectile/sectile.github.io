@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";import{Kt as t,Zt as n,_t as r,lt as i,mt as a,qt as o}from"./5mFTWON5.js";function s(e){let i=e,o=!0,s=!1,c=0,l=()=>{c+=1,s=!1},u=()=>{if(!o||s)return;s=!0;let e=c;a(()=>{o&&c===e&&(s=!1,i?.())})},d=()=>{o=!1,i=void 0,l()};return t()?n(d):r(d),Object.freeze({schedule:u,cancel:l})}function c(){return(c=e((()=>{o(),i()})))()}export{s as n,c as t};
