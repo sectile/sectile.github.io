@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";import{Ot as t,X as n,lt as r,rt as i,wt as a}from"./Bg8dAecO.js";var o,s;function c(){return(c=e((()=>{r(),o={class:`opus-form-actions`},s=i({__name:`UIFormActions`,setup(e){return(e,r)=>(a(),n(`div`,o,[t(e.$slots,`default`)]))}})})))()}var l;function u(){return(u=e((()=>{c(),l=s})))()}export{u as n,l as t};

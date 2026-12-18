@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";function t(e,t){return t}function n(){return(n=e((()=>{})))()}export{n,t};

@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";function t(e){let t,n=0,r,i=()=>{t=void 0,r=void 0,e()};return{schedule(e){let a=t!==void 0;if(t=e,a)return;let o=n;queueMicrotask(()=>{o===n&&t!==void 0&&(t.eventPhase===0?i():r=setTimeout(i,0))})},clear(){n+=1,t=void 0,r!==void 0&&clearTimeout(r),r=void 0}}}function n(){return(n=e((()=>{})))()}export{n,t};

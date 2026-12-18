@@ -1,0 +1,1 @@
+import{t as e}from"./DlJc-OQ_.js";import{n as t,t as n}from"./BXgfzj3B.js";import{J as r,lt as i,wt as a}from"./Bg8dAecO.js";import{i as o,r as s}from"./AnhnWK2u.js";function c(e,t){return a(),r(s,{label:`경과 시간`})}var l,u;function d(){return(d=e((()=>{i(),o(),t(),l={},u=Object.assign(n(l,[[`render`,c]]),{__name:`CatalogTimer`})})))()}d();export{u as default};

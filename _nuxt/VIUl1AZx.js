@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{n as e,t}from"./DlJc-OQ_.js";import{J as n,lt as r,rt as i,wt as a}from"./Bg8dAecO.js";import{Gl as o,Kl as s}from"./6mStMS1v.js";var c;function l(){return(l=t((()=>{r(),s(),c=i({__name:`SpinnerExample`,props:{variant:{}},setup(e){return(t,r)=>(a(),n(o,{variant:e.variant,label:`불러오는 중`},null,8,[`variant`]))}})})))()}var u=e({default:()=>d}),d;function f(){return(f=t((()=>{l(),d=Object.assign(c,{__name:`ExamplesSpinnerExample`})})))()}export{u as n,f as r,d as t};
