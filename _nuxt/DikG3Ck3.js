@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{t as e}from"./DlJc-OQ_.js";import{lt as t,ot as n}from"./Bg8dAecO.js";import{Qn as r,Zn as i}from"./D1ncKoo3.js";function a(e,t,r){return{overlay:e,bar:()=>t?n(`div`,{key:`bar`,class:`opus-sheet-bar`},[n(t),n(i,{part:r})]):n(`div`,{key:`bar`,class:`opus-sheet-bar`,"data-opus-sheet-bar":`hidden`},[n(i,{part:r,tabindex:-1})])}}function o(){return(o=e((()=>{t(),r()})))()}export{a as n,o as t};
